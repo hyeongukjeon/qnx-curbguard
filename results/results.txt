@@ -1,0 +1,25 @@
+=== idle_default
+sensord: 7108 events x 1 loops, tick 1000 us, ingest FIFO 200, worker RR 10, deadline 10000 us
+idle_default all         n=7108 p50=275.5us p99=888.0us max=1727.6us deadline=10000us misses=0
+idle_default hazards     n=1419 p50=287.5us p99=935.2us max=1721.7us deadline=10000us misses=0
+idle_default ingest_late n=7108 p50=3127.0us p99=10316.4us max=11069.7us
+sensord: wrote /data/home/root/curbguard/lat_idle_default.csv
+=== idle_fifo
+sensord: 7108 events x 1 loops, tick 1000 us, ingest FIFO 200, worker FIFO 40, deadline 10000 us
+idle_fifo all         n=7108 p50=297.3us p99=871.9us max=1260.2us deadline=10000us misses=0
+idle_fifo hazards     n=1419 p50=310.4us p99=871.8us max=1201.6us deadline=10000us misses=0
+idle_fifo ingest_late n=7108 p50=2439.9us p99=9621.5us max=11137.3us
+sensord: wrote /data/home/root/curbguard/lat_idle_fifo.csv
+=== load_fifo
+sensord: 7108 events x 1 loops, tick 1000 us, ingest FIFO 200, worker FIFO 40, deadline 10000 us
+load_fifo all         n=7108 p50=175.2us p99=664.4us max=1207.0us deadline=10000us misses=0
+load_fifo hazards     n=1419 p50=180.9us p99=684.6us max=1076.1us deadline=10000us misses=0
+load_fifo ingest_late n=7108 p50=202.4us p99=1327.4us max=8293.8us
+sensord: wrote /data/home/root/curbguard/lat_load_fifo.csv
+=== load_default
+sensord: 7108 events x 1 loops, tick 1000 us, ingest FIFO 200, worker RR 10, deadline 10000 us
+sensord: 1595 of 7108 detections undelivered after 10 s grace
+load_default all         n=7108 p50=16818900.6us p99=infus max=infus deadline=10000us misses=7108
+load_default hazards     n=1259 p50=12133892.4us p99=28087222.0us max=28471710.2us deadline=10000us misses=1259
+load_default ingest_late n=7108 p50=340.0us p99=1404.7us max=2027.4us
+sensord: wrote /data/home/root/curbguard/lat_load_default.csv

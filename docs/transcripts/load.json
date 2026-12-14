@@ -1,0 +1,175 @@
+{
+ "take": "load",
+ "lines": [
+  {
+   "t": 0.149,
+   "kind": "user",
+   "text": "cd /data/home/root/curbguard"
+  },
+  {
+   "t": 0.149,
+   "kind": "user",
+   "text": "slay -f alertd fusiond sensord hogd 2>/dev/null; true"
+  },
+  {
+   "t": 0.158,
+   "kind": "user",
+   "text": "on -C 1 ./hogd -t 2 -s 90 -x 50 &"
+  },
+  {
+   "t": 0.158,
+   "kind": "user",
+   "text": "sleep 1"
+  },
+  {
+   "t": 0.179,
+   "kind": "out",
+   "text": "hogd: 2 spinning threads at priority 10 on 2 CPU(s), port 0x80 tick"
+  },
+  {
+   "t": 1.168,
+   "kind": "user",
+   "text": "pidin -f anpP | grep hogd"
+  },
+  {
+   "t": 1.176,
+   "kind": "out",
+   "text": " 4763673 ./hogd                                                                            10r 4747287 "
+  },
+  {
+   "t": 1.176,
+   "kind": "out",
+   "text": " 4763673 ./hogd                                                                            10r 4747287 "
+  },
+  {
+   "t": 1.176,
+   "kind": "out",
+   "text": " 4763673 ./hogd                                                                            10r 4747287 "
+  },
+  {
+   "t": 1.177,
+   "kind": "user",
+   "text": "on -C 1 ./alertd -q &"
+  },
+  {
+   "t": 1.179,
+   "kind": "user",
+   "text": "on -C 1 ./fusiond &"
+  },
+  {
+   "t": 1.18,
+   "kind": "user",
+   "text": "sleep 1"
+  },
+  {
+   "t": 1.568,
+   "kind": "out",
+   "text": "alertd: ready (chid 1)"
+  },
+  {
+   "t": 1.572,
+   "kind": "out",
+   "text": "fusiond: ready (chid 1, ttc threshold 2000 ms)"
+  },
+  {
+   "t": 2.186,
+   "kind": "user",
+   "text": "./sensord -f smoke.csv -l load_rr10 -c 0 -w 1 -s"
+  },
+  {
+   "t": 2.191,
+   "kind": "out",
+   "text": "sensord: 1406 events x 1 loops, tick 1000 us, ingest FIFO 200, worker RR 10, deadline 10000 us"
+  },
+  {
+   "t": 22.001,
+   "kind": "out",
+   "text": "alertd: 286 hazards, 45 broadcasts, 10 signal requests"
+  },
+  {
+   "t": 22.001,
+   "kind": "out",
+   "text": "load_rr10 all         n=1406 p50=1355860.8us p99=4745204.9us max=4886007.5us deadline=10000us misses=1406"
+  },
+  {
+   "t": 22.001,
+   "kind": "out",
+   "text": "load_rr10 hazards     n=286 p50=1155928.4us p99=4763984.7us max=4856880.0us deadline=10000us misses=286"
+  },
+  {
+   "t": 22.001,
+   "kind": "out",
+   "text": "load_rr10 ingest_late n=1406 p50=693.9us p99=1377.2us max=2111.0us"
+  },
+  {
+   "t": 22.001,
+   "kind": "out",
+   "text": "fusiond: 1406 detections, 286 hazards"
+  },
+  {
+   "t": 22.001,
+   "kind": "user",
+   "text": "on -C 1 ./alertd -q &"
+  },
+  {
+   "t": 22.001,
+   "kind": "user",
+   "text": "on -C 1 ./fusiond &"
+  },
+  {
+   "t": 22.004,
+   "kind": "user",
+   "text": "sleep 1"
+  },
+  {
+   "t": 22.362,
+   "kind": "out",
+   "text": "alertd: ready (chid 1)"
+  },
+  {
+   "t": 22.367,
+   "kind": "out",
+   "text": "fusiond: ready (chid 1, ttc threshold 2000 ms)"
+  },
+  {
+   "t": 23.011,
+   "kind": "user",
+   "text": "./sensord -f smoke.csv -l load_fifo40 -c 0 -w 1 -p 40 -s"
+  },
+  {
+   "t": 23.016,
+   "kind": "out",
+   "text": "sensord: 1406 events x 1 loops, tick 1000 us, ingest FIFO 200, worker FIFO 40, deadline 10000 us"
+  },
+  {
+   "t": 37.949,
+   "kind": "out",
+   "text": "alertd: 286 hazards, 33 broadcasts, 10 signal requests"
+  },
+  {
+   "t": 37.949,
+   "kind": "out",
+   "text": "fusiond: 1406 detections, 286 hazards"
+  },
+  {
+   "t": 37.949,
+   "kind": "out",
+   "text": "load_fifo40 all         n=1406 p50=156.3us p99=595.1us max=814.2us deadline=10000us misses=0"
+  },
+  {
+   "t": 37.949,
+   "kind": "out",
+   "text": "load_fifo40 hazards     n=286 p50=158.7us p99=542.8us max=783.3us deadline=10000us misses=0"
+  },
+  {
+   "t": 37.949,
+   "kind": "out",
+   "text": "load_fifo40 ingest_late n=1406 p50=735.6us p99=1364.3us max=1902.8us"
+  },
+  {
+   "t": 37.949,
+   "kind": "user",
+   "text": "slay -f hogd"
+  }
+ ]
+}

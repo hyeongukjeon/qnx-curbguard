@@ -1,0 +1,58 @@
+{
+ "deadline_us": 10000,
+ "events": 7108,
+ "rows": [
+  {
+   "label": "idle_default",
+   "name": "Idle, normal priority (RR 10)",
+   "n": 7108,
+   "p50_us": 275.54,
+   "p99_us": 896.7,
+   "max_us": 1727.59,
+   "misses": 0,
+   "undelivered": 0,
+   "timer_late_p99_us": 10316.38,
+   "p99_txt": "897 us",
+   "miss_txt": "0 missed"
+  },
+  {
+   "label": "idle_fifo",
+   "name": "Idle, SCHED_FIFO 40",
+   "n": 7108,
+   "p50_us": 297.29,
+   "p99_us": 872.7,
+   "max_us": 1260.21,
+   "misses": 0,
+   "undelivered": 0,
+   "timer_late_p99_us": 9621.55,
+   "p99_txt": "873 us",
+   "miss_txt": "0 missed"
+  },
+  {
+   "label": "load_fifo",
+   "name": "CPU hog, SCHED_FIFO 40",
+   "n": 7108,
+   "p50_us": 175.15,
+   "p99_us": 665.01,
+   "max_us": 1207.02,
+   "misses": 0,
+   "undelivered": 0,
+   "timer_late_p99_us": 1327.44,
+   "p99_txt": "665 us",
+   "miss_txt": "0 missed"
+  },
+  {
+   "label": "load_default",
+   "name": "CPU hog, normal priority (RR 10)",
+   "n": 7108,
+   "p50_us": 16818900.64,
+   "p99_us": 1000000000000.0,
+   "max_us": 1000000000000.0,
+   "misses": 7108,
+   "undelivered": 1595,
+   "timer_late_p99_us": 1404.73,
+   "p99_txt": "never",
+   "miss_txt": "7,108 missed"
+  }
+ ]
+}

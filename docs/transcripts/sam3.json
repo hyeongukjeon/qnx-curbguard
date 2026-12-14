@@ -1,0 +1,150 @@
+{
+ "take": "sam3",
+ "lines": [
+  {
+   "t": 0.167,
+   "kind": "user",
+   "text": "cd /data/home/root/curbguard"
+  },
+  {
+   "t": 0.167,
+   "kind": "user",
+   "text": "slay -f alertd fusiond sensord hogd 2>/dev/null; true"
+  },
+  {
+   "t": 0.173,
+   "kind": "user",
+   "text": "./alertd -i 900 &"
+  },
+  {
+   "t": 0.173,
+   "kind": "user",
+   "text": "./fusiond &"
+  },
+  {
+   "t": 0.175,
+   "kind": "user",
+   "text": "sleep 1"
+  },
+  {
+   "t": 0.176,
+   "kind": "out",
+   "text": "alertd: ready (chid 1)"
+  },
+  {
+   "t": 0.177,
+   "kind": "out",
+   "text": "fusiond: ready (chid 1, ttc threshold 2000 ms)"
+  },
+  {
+   "t": 1.182,
+   "kind": "user",
+   "text": "./sensord -f scenario_sam3.csv -l sam3 -o lat_sam3.csv -s"
+  },
+  {
+   "t": 1.188,
+   "kind": "out",
+   "text": "sensord: 233 events x 1 loops, tick 1000 us, ingest FIFO 200, worker RR 10, deadline 10000 us"
+  },
+  {
+   "t": 1.19,
+   "kind": "out",
+   "text": "[V2X-SIM] WARN ped track=1 pos=(-5.6,-0.9) ttc=0ms seq=0"
+  },
+  {
+   "t": 1.19,
+   "kind": "out",
+   "text": "[SIGNAL] extend pedestrian phase: track=1"
+  },
+  {
+   "t": 2.189,
+   "kind": "out",
+   "text": "[V2X-SIM] WARN ped track=1 pos=(-5.3,-1.0) ttc=0ms seq=19"
+  },
+  {
+   "t": 3.191,
+   "kind": "out",
+   "text": "[V2X-SIM] WARN ped track=1 pos=(-5.0,-1.0) ttc=0ms seq=38"
+  },
+  {
+   "t": 4.191,
+   "kind": "out",
+   "text": "[V2X-SIM] WARN ped track=1 pos=(-4.9,-0.9) ttc=0ms seq=59"
+  },
+  {
+   "t": 5.192,
+   "kind": "out",
+   "text": "[V2X-SIM] WARN ped track=1 pos=(-4.9,-0.8) ttc=0ms seq=79"
+  },
+  {
+   "t": 6.092,
+   "kind": "out",
+   "text": "[V2X-SIM] WARN ped track=1 pos=(-5.1,-0.7) ttc=0ms seq=97"
+  },
+  {
+   "t": 6.994,
+   "kind": "out",
+   "text": "[V2X-SIM] WARN ped track=1 pos=(-5.2,-0.5) ttc=0ms seq=115"
+  },
+  {
+   "t": 7.991,
+   "kind": "out",
+   "text": "[V2X-SIM] WARN ped track=1 pos=(-4.9,-0.7) ttc=0ms seq=135"
+  },
+  {
+   "t": 8.894,
+   "kind": "out",
+   "text": "[V2X-SIM] WARN ped track=1 pos=(-5.3,-0.5) ttc=0ms seq=154"
+  },
+  {
+   "t": 10.595,
+   "kind": "out",
+   "text": "[V2X-SIM] WARN ped track=3 pos=(16.2,-0.1) ttc=0ms seq=191"
+  },
+  {
+   "t": 10.595,
+   "kind": "out",
+   "text": "[SIGNAL] extend pedestrian phase: track=3"
+  },
+  {
+   "t": 11.496,
+   "kind": "out",
+   "text": "[V2X-SIM] WARN ped track=3 pos=(12.2,-0.1) ttc=0ms seq=205"
+  },
+  {
+   "t": 12.221,
+   "kind": "out",
+   "text": "alertd: 96 hazards, 11 broadcasts, 2 signal requests"
+  },
+  {
+   "t": 12.221,
+   "kind": "out",
+   "text": "fusiond: 233 detections, 96 hazards"
+  },
+  {
+   "t": 12.221,
+   "kind": "out",
+   "text": "sam3 all         n=233 p50=43.4us p99=353.0us max=508.5us deadline=10000us misses=0"
+  },
+  {
+   "t": 12.221,
+   "kind": "out",
+   "text": "sam3 hazards     n=96 p50=40.0us p99=349.5us max=486.8us deadline=10000us misses=0"
+  },
+  {
+   "t": 12.221,
+   "kind": "out",
+   "text": "sam3 ingest_late n=233 p50=861.9us p99=8217.6us max=10804.5us"
+  },
+  {
+   "t": 12.221,
+   "kind": "out",
+   "text": "sensord: wrote lat_sam3.csv"
+  },
+  {
+   "t": 12.221,
+   "kind": "user",
+   "text": "sleep 1"
+  }
+ ]
+}

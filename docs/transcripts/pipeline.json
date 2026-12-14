@@ -1,0 +1,325 @@
+{
+ "take": "pipeline",
+ "lines": [
+  {
+   "t": 0.149,
+   "kind": "user",
+   "text": "cd /data/home/root/curbguard"
+  },
+  {
+   "t": 0.15,
+   "kind": "user",
+   "text": "slay -f alertd fusiond sensord hogd 2>/dev/null; true"
+  },
+  {
+   "t": 0.157,
+   "kind": "user",
+   "text": "./alertd -i 900 &"
+  },
+  {
+   "t": 0.157,
+   "kind": "user",
+   "text": "./fusiond &"
+  },
+  {
+   "t": 0.158,
+   "kind": "user",
+   "text": "sleep 1"
+  },
+  {
+   "t": 0.16,
+   "kind": "out",
+   "text": "alertd: ready (chid 1)"
+  },
+  {
+   "t": 0.162,
+   "kind": "out",
+   "text": "fusiond: ready (chid 1, ttc threshold 2000 ms)"
+  },
+  {
+   "t": 1.168,
+   "kind": "user",
+   "text": "pidin -f anpP | grep -E 'alertd|fusiond'"
+  },
+  {
+   "t": 1.179,
+   "kind": "out",
+   "text": " 5009433 ./alertd                                                                          10r 4993047 "
+  },
+  {
+   "t": 1.179,
+   "kind": "out",
+   "text": " 5009435 ./fusiond                                                                         10r 4993047 "
+  },
+  {
+   "t": 1.18,
+   "kind": "user",
+   "text": "ls /dev/name/local"
+  },
+  {
+   "t": 1.183,
+   "kind": "out",
+   "text": "curbguard_alert"
+  },
+  {
+   "t": 1.183,
+   "kind": "out",
+   "text": "curbguard_fusion"
+  },
+  {
+   "t": 1.184,
+   "kind": "user",
+   "text": "./sensord -f smoke.csv -l demo -s"
+  },
+  {
+   "t": 1.189,
+   "kind": "out",
+   "text": "sensord: 1406 events x 1 loops, tick 1000 us, ingest FIFO 200, worker RR 10, deadline 10000 us"
+  },
+  {
+   "t": 4.792,
+   "kind": "out",
+   "text": "[V2X-SIM] WARN ped track=20 pos=(1.4,2.5) ttc=1930ms seq=88"
+  },
+  {
+   "t": 4.792,
+   "kind": "out",
+   "text": "[SIGNAL] extend pedestrian phase: track=20"
+  },
+  {
+   "t": 5.492,
+   "kind": "out",
+   "text": "[V2X-SIM] WARN ped track=5 pos=(-2.2,2.7) ttc=1928ms seq=119"
+  },
+  {
+   "t": 5.492,
+   "kind": "out",
+   "text": "[SIGNAL] extend pedestrian phase: track=5"
+  },
+  {
+   "t": 5.793,
+   "kind": "out",
+   "text": "[V2X-SIM] WARN ped track=20 pos=(1.3,1.2) ttc=930ms seq=136"
+  },
+  {
+   "t": 6.493,
+   "kind": "out",
+   "text": "[V2X-SIM] WARN ped track=5 pos=(-2.3,1.3) ttc=935ms seq=169"
+  },
+  {
+   "t": 6.695,
+   "kind": "out",
+   "text": "[V2X-SIM] WARN ped track=20 pos=(1.2,0.0) ttc=28ms seq=181"
+  },
+  {
+   "t": 7.495,
+   "kind": "out",
+   "text": "[V2X-SIM] WARN ped track=5 pos=(-2.4,-0.1) ttc=0ms seq=231"
+  },
+  {
+   "t": 7.694,
+   "kind": "out",
+   "text": "[V2X-SIM] WARN ped track=20 pos=(1.1,-1.3) ttc=0ms seq=247"
+  },
+  {
+   "t": 7.793,
+   "kind": "out",
+   "text": "[V2X-SIM] WARN ped track=23 pos=(-1.1,2.7) ttc=1921ms seq=255"
+  },
+  {
+   "t": 7.794,
+   "kind": "out",
+   "text": "[SIGNAL] extend pedestrian phase: track=23"
+  },
+  {
+   "t": 8.493,
+   "kind": "out",
+   "text": "[V2X-SIM] WARN ped track=5 pos=(-2.4,-1.5) ttc=0ms seq=312"
+  },
+  {
+   "t": 8.594,
+   "kind": "out",
+   "text": "[V2X-SIM] WARN ped track=20 pos=(1.0,-2.4) ttc=0ms seq=323"
+  },
+  {
+   "t": 8.795,
+   "kind": "out",
+   "text": "[V2X-SIM] WARN ped track=23 pos=(-1.1,1.4) ttc=1053ms seq=344"
+  },
+  {
+   "t": 9.396,
+   "kind": "out",
+   "text": "[V2X-SIM] WARN ped track=5 pos=(-2.5,-2.7) ttc=0ms seq=402"
+  },
+  {
+   "t": 9.795,
+   "kind": "out",
+   "text": "[V2X-SIM] WARN ped track=23 pos=(-1.1,0.1) ttc=46ms seq=448"
+  },
+  {
+   "t": 9.994,
+   "kind": "out",
+   "text": "[V2X-SIM] WARN ped track=26 pos=(0.1,2.5) ttc=1892ms seq=472"
+  },
+  {
+   "t": 9.994,
+   "kind": "out",
+   "text": "[SIGNAL] extend pedestrian phase: track=26"
+  },
+  {
+   "t": 10.696,
+   "kind": "out",
+   "text": "[V2X-SIM] WARN ped track=23 pos=(-1.1,-1.1) ttc=0ms seq=554"
+  },
+  {
+   "t": 10.896,
+   "kind": "out",
+   "text": "[V2X-SIM] WARN ped track=26 pos=(0.1,1.3) ttc=992ms seq=581"
+  },
+  {
+   "t": 11.496,
+   "kind": "out",
+   "text": "[V2X-SIM] WARN ped track=18 pos=(-9.0,4.0) ttc=1900ms seq=671"
+  },
+  {
+   "t": 11.496,
+   "kind": "out",
+   "text": "[SIGNAL] extend pedestrian phase: track=18"
+  },
+  {
+   "t": 11.597,
+   "kind": "out",
+   "text": "[V2X-SIM] WARN ped track=23 pos=(-1.2,-2.3) ttc=0ms seq=688"
+  },
+  {
+   "t": 11.897,
+   "kind": "out",
+   "text": "[V2X-SIM] WARN ped track=26 pos=(0.1,0.0) ttc=7ms seq=738"
+  },
+  {
+   "t": 12.496,
+   "kind": "out",
+   "text": "[V2X-SIM] WARN ped track=18 pos=(-9.2,1.8) ttc=871ms seq=831"
+  },
+  {
+   "t": 12.896,
+   "kind": "out",
+   "text": "[V2X-SIM] WARN ped track=26 pos=(0.2,-1.3) ttc=0ms seq=893"
+  },
+  {
+   "t": 13.397,
+   "kind": "out",
+   "text": "[V2X-SIM] WARN ped track=18 pos=(-9.4,-0.1) ttc=0ms seq=966"
+  },
+  {
+   "t": 13.598,
+   "kind": "out",
+   "text": "[V2X-SIM] WARN ped track=25 pos=(-1.8,2.5) ttc=1907ms seq=997"
+  },
+  {
+   "t": 13.598,
+   "kind": "out",
+   "text": "[SIGNAL] extend pedestrian phase: track=25"
+  },
+  {
+   "t": 13.798,
+   "kind": "out",
+   "text": "[V2X-SIM] WARN ped track=26 pos=(0.2,-2.5) ttc=0ms seq=1028"
+  },
+  {
+   "t": 14.298,
+   "kind": "out",
+   "text": "[V2X-SIM] WARN ped track=14 pos=(0.7,2.6) ttc=1976ms seq=1110"
+  },
+  {
+   "t": 14.298,
+   "kind": "out",
+   "text": "[SIGNAL] extend pedestrian phase: track=14"
+  },
+  {
+   "t": 14.398,
+   "kind": "out",
+   "text": "[V2X-SIM] WARN ped track=18 pos=(-9.6,-2.2) ttc=0ms seq=1129"
+  },
+  {
+   "t": 14.498,
+   "kind": "out",
+   "text": "[V2X-SIM] WARN ped track=25 pos=(-1.8,1.3) ttc=1000ms seq=1148"
+  },
+  {
+   "t": 14.798,
+   "kind": "out",
+   "text": "[V2X-SIM] WARN ped track=44 pos=(-1.6,2.1) ttc=1909ms seq=1206"
+  },
+  {
+   "t": 14.798,
+   "kind": "out",
+   "text": "[SIGNAL] extend pedestrian phase: track=44"
+  },
+  {
+   "t": 15.299,
+   "kind": "out",
+   "text": "[V2X-SIM] WARN ped track=14 pos=(0.8,1.2) ttc=864ms seq=1275"
+  },
+  {
+   "t": 15.398,
+   "kind": "out",
+   "text": "[V2X-SIM] WARN ped track=25 pos=(-1.7,0.1) ttc=76ms seq=1291"
+  },
+  {
+   "t": 15.598,
+   "kind": "out",
+   "text": "[V2X-SIM] WARN ped track=2 pos=(18.8,3.8) ttc=1884ms seq=1317"
+  },
+  {
+   "t": 15.598,
+   "kind": "out",
+   "text": "[SIGNAL] extend pedestrian phase: track=2"
+  },
+  {
+   "t": 15.698,
+   "kind": "out",
+   "text": "[V2X-SIM] WARN ped track=44 pos=(-1.6,1.2) ttc=1229ms seq=1342"
+  },
+  {
+   "t": 16.0,
+   "kind": "out",
+   "text": "[V2X-SIM] WARN ped track=29 pos=(-0.1,2.7) ttc=1907ms seq=1382"
+  },
+  {
+   "t": 16.0,
+   "kind": "out",
+   "text": "[SIGNAL] extend pedestrian phase: track=29"
+  },
+  {
+   "t": 16.123,
+   "kind": "out",
+   "text": "alertd: 286 hazards, 33 broadcasts, 10 signal requests"
+  },
+  {
+   "t": 16.123,
+   "kind": "out",
+   "text": "fusiond: 1406 detections, 286 hazards"
+  },
+  {
+   "t": 16.123,
+   "kind": "out",
+   "text": "demo all         n=1406 p50=70.4us p99=423.2us max=661.9us deadline=10000us misses=0"
+  },
+  {
+   "t": 16.123,
+   "kind": "out",
+   "text": "demo hazards     n=286 p50=78.0us p99=336.4us max=622.8us deadline=10000us misses=0"
+  },
+  {
+   "t": 16.123,
+   "kind": "out",
+   "text": "demo ingest_late n=1406 p50=604.7us p99=2463.8us max=3086.2us"
+  },
+  {
+   "t": 16.123,
+   "kind": "user",
+   "text": "sleep 1"
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+{
+  "note": "Approximate ground calibration for clip L01 frame 0 (960x540). No surveyed points: a pinhole model with focal length ~693 px (26 mm-equivalent phone camera), camera height 1.5 m and horizon at v = 270 px gives the forward distance of image rows v = 540 (3.85 m) and v = 355 (12.2 m). Ground x = distance along the road, y = distance from the curb (y > 0 sidewalk, y < 0 lane). Sidewalk width comes out at ~2.7 m.",
+  "image":  [[262, 540], [392, 355], [745, 540], [545, 355]],
+  "ground": [[3.85, 0.0], [12.2, 0.0], [3.85, 2.7], [12.2, 2.7]]
+}

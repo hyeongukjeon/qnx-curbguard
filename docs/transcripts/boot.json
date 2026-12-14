@@ -1,0 +1,40 @@
+{
+ "take": "boot",
+ "lines": [
+  {
+   "t": 0.152,
+   "kind": "user",
+   "text": "uname -a"
+  },
+  {
+   "t": 0.154,
+   "kind": "out",
+   "text": "QNX curbguard 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64"
+  },
+  {
+   "t": 0.154,
+   "kind": "user",
+   "text": "pidin info | head -4"
+  },
+  {
+   "t": 0.161,
+   "kind": "out",
+   "text": "CPU:X86_64 Release:8.0.0  FreeMem:1857MB/2047MB BootTime:Dec 14 15:40:35 UTC 2026"
+  },
+  {
+   "t": 0.161,
+   "kind": "out",
+   "text": "Processes: 26, Threads: 114"
+  },
+  {
+   "t": 0.161,
+   "kind": "out",
+   "text": "Processor1: 656046 Intel 686 F6M170S4 3073MHz FPU "
+  },
+  {
+   "t": 0.161,
+   "kind": "out",
+   "text": "Processor2: 656046 Intel 686 F6M170S4 3073MHz FPU "
+  }
+ ]
+}

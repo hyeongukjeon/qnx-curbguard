@@ -1,0 +1,6 @@
+$ uname -a
+QNX curbguard 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+$ ./hello
+Hello from QNX 8.0.0 2026/10/30-09:10:05EDT (x86pc)
+$ qcc -V (host)
+gcc 12.2.0, target gcc_ntox86_64
