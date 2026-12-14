@@ -194,6 +194,14 @@ video itself is not in the repo; only the derived detections are.
 * The V2X broadcast and the signal request are printed lines, not real radio
   or traffic-controller messages.
 
+## Docs
+
+* [docs/codelab.md](docs/codelab.md): step-by-step, from a Windows PC to a real-time pipeline on QNX OS 8.0
+* [docs/setup-log.md](docs/setup-log.md): what happened, including every dead end
+* [docs/demo-steps.md](docs/demo-steps.md): commands to reproduce the demo on the target
+* [docs/video-script.md](docs/video-script.md): the demo video, shot by shot
+* [docs/transcripts/](docs/transcripts/): real terminal output captured from the QNX VM for the video
+
 ## Built with
 
 C on QNX OS 8.0, QNX SDP 8.0 (`qcc`), VirtualBox, and Python and matplotlib

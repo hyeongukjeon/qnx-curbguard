@@ -12,7 +12,7 @@
    "misses": 0,
    "undelivered": 0,
    "timer_late_p99_us": 10316.38,
-   "p99_txt": "897 us",
+   "p99_txt": "0.90 ms",
    "miss_txt": "0 missed"
   },
   {
@@ -25,7 +25,7 @@
    "misses": 0,
    "undelivered": 0,
    "timer_late_p99_us": 9621.55,
-   "p99_txt": "873 us",
+   "p99_txt": "0.87 ms",
    "miss_txt": "0 missed"
   },
   {
@@ -38,7 +38,7 @@
    "misses": 0,
    "undelivered": 0,
    "timer_late_p99_us": 1327.44,
-   "p99_txt": "665 us",
+   "p99_txt": "0.67 ms",
    "miss_txt": "0 missed"
   },
   {

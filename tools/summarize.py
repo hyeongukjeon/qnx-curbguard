@@ -23,9 +23,7 @@ def fmt_us(us):
         return "never"
     if us >= 1e6:
         return f"{us / 1e6:.1f} s"
-    if us >= 1e3:
-        return f"{us / 1e3:.2f} ms"
-    return f"{us:.0f} us"
+    return f"{us / 1e3:.2f} ms"
 
 
 def main():
