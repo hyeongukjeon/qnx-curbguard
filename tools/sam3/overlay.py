@@ -24,6 +24,36 @@ AMBER = (75, 194, 255)
 INK = (13, 5, 3)
 
 
+def blur_heads(img, pose):
+    """Privacy: blur every person's head (nose, eyes and ears keypoints, else the top of the box)."""
+    res = pose.predict(img, imgsz=1280, conf=0.25, classes=[0], verbose=False)[0]
+    if res.boxes is None or len(res.boxes) == 0:
+        return
+    boxes = res.boxes.xyxy.cpu().numpy()
+    kps = res.keypoints.data.cpu().numpy() if res.keypoints is not None else None
+    for i, (x0, y0, x1, y1) in enumerate(boxes):
+        w = x1 - x0
+        pts = None
+        if kps is not None:
+            k = kps[i][:5]
+            k = k[k[:, 2] > 0.3]
+            if len(k):
+                pts = k[:, :2]
+        if pts is not None:
+            cx, cy = pts.mean(0)
+            r = max(18.0, 0.34 * w, float(np.ptp(pts[:, 0])) * 1.4)
+        else:
+            cx, cy = (x0 + x1) / 2, y0 + 0.12 * (y1 - y0)
+            r = max(18.0, 0.36 * w)
+        xa, ya = int(max(0, cx - r)), int(max(0, cy - r * 1.2))
+        xb, yb = int(min(img.shape[1], cx + r)), int(min(img.shape[0], cy + r * 1.1))
+        if xb - xa < 4 or yb - ya < 4:
+            continue
+        roi = img[ya:yb, xa:xb]
+        k_ = max(15, (min(roi.shape[:2]) // 2) * 2 + 1)
+        img[ya:yb, xa:xb] = cv2.GaussianBlur(roi, (k_, k_), 0)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("video")
@@ -33,7 +63,13 @@ def main():
     ap.add_argument("latency", type=Path)
     ap.add_argument("-o", "--out", type=Path, required=True)
     ap.add_argument("--fps", type=int, default=30)
+    ap.add_argument("--blur-faces", metavar="POSE_WEIGHTS", default=None,
+                    help="YOLO pose weights (e.g. yolo11s-pose.pt): blur every detected head, tracked or not")
     a = ap.parse_args()
+    pose = None
+    if a.blur_faces:
+        from ultralytics import YOLO
+        pose = YOLO(a.blur_faces)
 
     meta = json.loads((a.work / "meta.json").read_text())
     ids = json.loads((a.work / "ids.json").read_text())
@@ -69,6 +105,7 @@ def main():
     p1 = curb[0] + d * 1.25
     n = 1920 * 1080 * 3
     fi = 0
+    last = {}
     while True:
         buf = src.stdout.read(n)
         if len(buf) < n:
@@ -80,6 +117,8 @@ def main():
         lab_path = a.work / "labels" / f"l_{k:04d}.png"
         lab = cv2.imread(str(lab_path), cv2.IMREAD_GRAYSCALE)
         lab = cv2.resize(lab, (1920, 1080), interpolation=cv2.INTER_NEAREST) if lab is not None else None
+        if pose is not None:
+            blur_heads(img, pose)
         dim = (img * 0.62).astype(np.uint8)
         out = dim.copy()
         # curb line
@@ -91,6 +130,9 @@ def main():
                 if m.sum() < 40:
                     continue
                 h = hazard.get((t_ms, oid))
+                if h is None:
+                    h = last.get(oid, False)        # no verdict this frame (e.g. feet cut off): hold the last one
+                last[oid] = h
                 col = RED if h else CYAN
                 tint = np.array(col, np.float32)
                 out[m] = (out[m] * 0.35 + tint * 0.65).astype(np.uint8)
