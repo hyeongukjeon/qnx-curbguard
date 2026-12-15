@@ -10,6 +10,8 @@ The project's question is whether real-time scheduling on QNX keeps that
 deadline under CPU load, and how far it falls behind without it. We measure
 the answer as a latency distribution.
 
+**Demo video (2:44):** https://youtu.be/Pin9mNwDDGM · **Devpost:** https://devpost.com/software/curbguard
+
 ![latency histogram](docs/latency.png)
 
 ## Results

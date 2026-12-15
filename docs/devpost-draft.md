@@ -135,4 +135,4 @@ VirtualBox, Python, matplotlib, SAM 3, Claude Code
 ## Links
 
 * Code: https://github.com/hyeongukjeon/qnx-curbguard
-* Video: (YouTube link)
+* Video: https://youtu.be/Pin9mNwDDGM
