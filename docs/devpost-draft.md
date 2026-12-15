@@ -10,8 +10,8 @@ QNX OS 8.0, even when the CPU is saturated.
 
 ## Inspiration
 
-Most pedestrian crashes happen in the last few metres: someone steps off
-the curb away from the crosswalk, or starts crossing late. Smart
+Some of the hardest moments on a street happen in the last few metres:
+someone steps off the curb away from the crosswalk, or starts crossing late. Smart
 intersections and V2X roadside units are being deployed to catch these
 moments. A warning that arrives late, though, is no warning at all. The
 roadside box also does a lot of other work (video encoding, logging,
@@ -32,7 +32,8 @@ CurbGuard is the software for a curbside roadside unit, running on QNX OS 8.0:
   reach it in under 2 seconds (time-to-collision).
 * **alertd** issues a simulated V2X warning to approaching vehicles and asks
   the signal to extend the pedestrian phase.
-* **hogd** saturates every CPU core to recreate a busy roadside box.
+* **hogd** saturates the CPU core the pipeline runs on, to recreate a busy
+  roadside box.
 
 We then run the full 60-second scenario (7,108 detections from 60
 pedestrians) under four conditions: idle and fully loaded, each with the
@@ -47,7 +48,7 @@ worst case 1.21 ms. At normal priority, the same priority as the hog,
 
 We also ran it on **real street video we filmed ourselves**. SAM 3 segments
 and tracks every person on the host GPU. Their foot positions become
-CurbGuard detections, and QNX decides. Someone pulling a shopping cart in
+CurbGuard detections, which we replay on QNX, and QNX decides. Someone pulling a shopping cart in
 the lane was flagged on all 86 detections. The person on the sidewalk was
 never flagged.
 
@@ -120,8 +121,8 @@ detections with persistent person ids.
 ## What's next for CurbGuard
 
 * Run on real hardware (a Raspberry Pi 4/5 with QNX 8.0) to measure without a hypervisor.
-* Feed real detections from a camera pipeline, with perception on an edge
-  GPU and decisions on QNX.
+* Go from recorded footage to a live camera, with perception on an edge GPU
+  and decisions on QNX.
 * Use adaptive partitioning to guarantee the pipeline a CPU budget no matter
   what else runs.
 * Use real V2X message formats (SAE J2735 PSM) instead of printed warnings.
@@ -129,7 +130,7 @@ detections with persistent person ids.
 ## Built with
 
 C, QNX OS 8.0, QNX SDP 8.0 (qcc), QNX Software Center, mkqnximage,
-VirtualBox, Python, matplotlib, Claude Code
+VirtualBox, Python, matplotlib, SAM 3, Claude Code
 
 ## Links
 
